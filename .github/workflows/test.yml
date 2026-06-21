@@ -20,8 +20,8 @@ jobs:
           
           # Generate keys
           docker run --rm teddysun/xray:latest xray x25519 > keys.txt
-          PRIVATE_KEY=$(grep "Private" keys.txt | awk '{print $2}')
-          PUBLIC_KEY=$(grep "Password" keys.txt | awk '{print $2}')
+          PRIVATE_KEY=$(grep "Private" keys.txt | awk -F': ' '{print $2}')
+          PUBLIC_KEY=$(grep "Password" keys.txt | awk -F': ' '{print $2}')
           UUID=$(docker run --rm teddysun/xray:latest xray uuid)
           SHORT_ID=$(openssl rand -hex 4)
           
